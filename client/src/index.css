@@ -1,0 +1,81 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-chess-bg text-chess-text;
+    overflow-x: hidden;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-chess-surface;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-chess-border rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-chess-textMuted;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply px-6 py-3 bg-chess-primary text-white font-semibold rounded-xl 
+           hover:bg-chess-primaryHover transition-all duration-200 
+           active:scale-95 shadow-lg shadow-chess-primary/20
+           focus:outline-none focus:ring-2 focus:ring-chess-primary focus:ring-offset-2 focus:ring-offset-chess-bg;
+  }
+
+  .btn-secondary {
+    @apply px-6 py-3 bg-chess-surface text-chess-text font-semibold rounded-xl 
+           border border-chess-border hover:bg-chess-surfaceHover transition-all duration-200
+           active:scale-95 focus:outline-none focus:ring-2 focus:ring-chess-accent focus:ring-offset-2 focus:ring-offset-chess-bg;
+  }
+
+  .btn-danger {
+    @apply px-6 py-3 bg-chess-danger text-white font-semibold rounded-xl 
+           hover:opacity-90 transition-all duration-200
+           active:scale-95 focus:outline-none focus:ring-2 focus:ring-chess-danger focus:ring-offset-2 focus:ring-offset-chess-bg;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 bg-chess-surface border border-chess-border rounded-xl 
+           text-chess-text placeholder-chess-textMuted
+           focus:outline-none focus:ring-2 focus:ring-chess-primary focus:border-transparent
+           transition-all duration-200;
+  }
+
+  .card {
+    @apply bg-chess-surface border border-chess-border rounded-2xl shadow-xl;
+  }
+
+  .glass {
+    @apply bg-chess-surface/80 backdrop-blur-xl border border-chess-border/50;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-gradient-to-r from-chess-primary to-chess-accent bg-clip-text text-transparent;
+  }
+
+  .glow-green {
+    box-shadow: 0 0 20px rgba(129, 182, 76, 0.3);
+  }
+
+  .glow-red {
+    box-shadow: 0 0 20px rgba(231, 76, 60, 0.3);
+  }
+}
